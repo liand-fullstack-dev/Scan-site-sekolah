@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/wilayah.js": { "maxDuration": 10 },
+    "api/sekolah.js": { "maxDuration": 10 },
+    "api/detail.js": { "maxDuration": 10 }
+  }
+}

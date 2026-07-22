@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospektor Sekolah — Cari Sekolah Belum Punya Website</title>
+<meta name="description" content="Temukan satuan pendidikan yang belum memiliki website, langsung dari data resmi referensi Kemendikdasmen.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          accent: { DEFAULT: '#0071E3', hover: '#0077ED', press: '#006EDB', tint: '#EAF3FD' },
+          ink: { DEFAULT: '#1D1D1F', secondary: '#6E6E73', tertiary: '#A1A1A6' },
+          canvas: '#F5F5F7',
+          danger: { DEFAULT: '#FF3B30', tint: '#FDECEA' },
+          success: { DEFAULT: '#248A3D', tint: '#E6F6EA' },
+        },
+        fontFamily: {
+          sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans text-ink bg-canvas min-h-screen antialiased">
+
+<div id="topProgress" class="top-progress h-[3px] fixed top-0 left-0 right-0 z-50 opacity-0 pointer-events-none transition-opacity duration-300">
+  <span></span>
+</div>
+
+<header class="glass sticky top-0 z-40 border-b border-black/5">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <span class="w-8 h-8 rounded-[10px] bg-ink text-white flex items-center justify-center shrink-0">
+        <span data-icon="logo" class="w-[18px] h-[18px] block"></span>
+      </span>
+      <div class="leading-tight">
+        <p class="font-semibold text-[15px] tracking-tight">Prospektor Sekolah</p>
+        <p class="text-[11px] text-ink-secondary -mt-0.5">Data resmi Kemendikdasmen</p>
+      </div>
+    </div>
+    <a href="https://referensi.data.kemendikdasmen.go.id" target="_blank" rel="noopener"
+       class="hidden sm:inline-flex items-center gap-1.5 text-[13px] text-ink-secondary hover:text-ink transition-colors">
+      Situs sumber
+      <span data-icon="externalLink" class="w-3.5 h-3.5 block"></span>
+    </a>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+
+  <!-- Panel filter -->
+  <section class="bg-white rounded-2xl border border-black/5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_30px_-15px_rgba(0,0,0,0.15)] p-5 sm:p-6">
+    <h1 class="text-[19px] sm:text-[21px] font-semibold tracking-tight">Cari sekolah di suatu wilayah</h1>
+    <p class="text-[13px] text-ink-secondary mt-1 mb-5 max-w-2xl">
+      Pilih jenjang dan wilayah, lalu jalankan pencarian. Hasil langsung tampil sebagai tabel; kontak &amp; status
+      website diambil belakangan sesuai kebutuhan agar tetap ringan.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="lg:col-span-4">
+        <p class="flex items-center gap-1.5 text-[11.5px] font-medium text-ink-secondary uppercase tracking-wide mb-2">
+          <span data-icon="layers" class="w-3.5 h-3.5 block"></span> Jenjang pendidikan
+        </p>
+        <div id="jenjangBox" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div>
+        <label for="provinsiSelect" class="text-[11.5px] font-medium text-ink-secondary uppercase tracking-wide">Provinsi</label>
+        <div class="relative mt-1.5">
+          <select id="provinsiSelect" disabled
+            class="w-full appearance-none rounded-xl border border-black/10 bg-white py-2.5 pl-3 pr-9 text-[14px] focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors disabled:opacity-40 disabled:bg-black/[0.02]">
+            <option value="">Memuat…</option>
+          </select>
+          <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-tertiary">
+            <span data-icon="chevronDown" class="w-4 h-4 block"></span>
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <label for="kabSelect" class="text-[11.5px] font-medium text-ink-secondary uppercase tracking-wide">Kabupaten / Kota</label>
+        <div class="relative mt-1.5">
+          <select id="kabSelect" disabled
+            class="w-full appearance-none rounded-xl border border-black/10 bg-white py-2.5 pl-3 pr-9 text-[14px] focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors disabled:opacity-40 disabled:bg-black/[0.02]">
+            <option value="">Pilih provinsi dulu</option>
+          </select>
+          <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-tertiary">
+            <span data-icon="chevronDown" class="w-4 h-4 block"></span>
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <label for="kecSelect" class="text-[11.5px] font-medium text-ink-secondary uppercase tracking-wide">Kecamatan</label>
+        <div class="relative mt-1.5">
+          <select id="kecSelect" disabled
+            class="w-full appearance-none rounded-xl border border-black/10 bg-white py-2.5 pl-3 pr-9 text-[14px] focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors disabled:opacity-40 disabled:bg-black/[0.02]">
+            <option value="">Pilih kab/kota dulu</option>
+          </select>
+          <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-tertiary">
+            <span data-icon="chevronDown" class="w-4 h-4 block"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div id="scanWarning" class="hidden mt-4 flex items-start gap-2.5 rounded-xl bg-[#FFF6E7] text-[#8A5A00] text-[13px] px-3.5 py-3">
+      <span data-icon="alertTriangle" class="w-4 h-4 block shrink-0 mt-0.5"></span>
+      <p id="scanWarningText"></p>
+    </div>
+
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <button id="mulaiBtn" disabled
+        class="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover active:bg-accent-press text-white text-[14px] font-medium pl-4 pr-5 py-2.5 rounded-full transition-colors disabled:opacity-40 disabled:pointer-events-none">
+        <span data-icon="play" class="w-3.5 h-3.5 block"></span> Mulai pencarian
+      </button>
+      <button id="stopBtn" class="hidden inline-flex items-center gap-2 bg-ink/[0.06] hover:bg-ink/10 text-ink text-[14px] font-medium pl-4 pr-5 py-2.5 rounded-full transition-colors">
+        <span data-icon="stop" class="w-3 h-3 block"></span> Hentikan
+      </button>
+      <p id="progressText" class="text-[13px] text-ink-secondary tabular" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Statistik -->
+  <section id="statsSection" class="hidden grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+    <div class="bg-white rounded-2xl border border-black/5 p-4">
+      <p class="text-[12px] text-ink-secondary">Total sekolah ditemukan</p>
+      <p id="statTotal" class="text-[26px] font-semibold tabular mt-0.5">0</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-black/5 p-4">
+      <p class="text-[12px] text-ink-secondary">Belum ada website</p>
+      <p id="statTanpaWeb" class="text-[26px] font-semibold tabular mt-0.5 text-danger">0</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-black/5 p-4">
+      <p class="text-[12px] text-ink-secondary">Sudah ada website</p>
+      <p id="statAdaWeb" class="text-[26px] font-semibold tabular mt-0.5 text-success">0</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-black/5 p-4">
+      <p class="text-[12px] text-ink-secondary">Kontak sudah dicek</p>
+      <p id="statAdaKontak" class="text-[26px] font-semibold tabular mt-0.5">0</p>
+    </div>
+  </section>
+
+  <!-- Hasil -->
+  <section id="resultsSection" class="hidden bg-white rounded-2xl border border-black/5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_30px_-15px_rgba(0,0,0,0.15)] overflow-hidden">
+
+    <div class="p-4 sm:p-5 border-b border-black/5 flex flex-col lg:flex-row lg:items-center gap-3">
+      <div class="relative flex-1 min-w-[180px]">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-ink-tertiary">
+          <span data-icon="search" class="w-4 h-4 block"></span>
+        </span>
+        <input id="searchInput" type="search" placeholder="Cari nama atau alamat sekolah…"
+          class="w-full rounded-xl border border-black/10 bg-canvas/70 py-2.5 pl-9 pr-3 text-[14px] focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors">
+      </div>
+
+      <label class="relative inline-flex items-center gap-2 cursor-pointer select-none shrink-0">
+        <input type="checkbox" id="onlyNoWebsiteToggle" class="sr-only peer">
+        <div class="w-10 h-6 bg-black/15 rounded-full peer-checked:bg-accent transition-colors duration-200 relative
+          after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5
+          after:shadow-sm after:transition-transform after:duration-200 peer-checked:after:translate-x-4"></div>
+        <span class="text-[13px]">Hanya tanpa website</span>
+      </label>
+
+      <div class="relative shrink-0">
+        <select id="statusFilterSelect"
+          class="appearance-none rounded-xl border border-black/10 bg-white py-2.5 pl-3 pr-8 text-[13px] focus:border-accent outline-none">
+          <option value="">Semua status</option>
+          <option value="NEGERI">Negeri</option>
+          <option value="SWASTA">Swasta</option>
+        </select>
+        <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-tertiary">
+          <span data-icon="chevronDown" class="w-3.5 h-3.5 block"></span>
+        </span>
+      </div>
+
+      <div class="relative shrink-0">
+        <select id="bentukFilterSelect"
+          class="appearance-none rounded-xl border border-black/10 bg-white py-2.5 pl-3 pr-8 text-[13px] focus:border-accent outline-none">
+          <option value="">Semua bentuk</option>
+        </select>
+        <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-tertiary">
+          <span data-icon="chevronDown" class="w-3.5 h-3.5 block"></span>
+        </span>
+      </div>
+
+      <button id="exportBtn"
+        class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-black/10 hover:bg-black/5 text-[13px] font-medium px-3.5 py-2.5 transition-colors">
+        <span data-icon="download" class="w-3.5 h-3.5 block"></span> Ekspor CSV
+      </button>
+    </div>
+
+    <div class="p-4 sm:p-5 border-b border-black/5 flex flex-wrap items-center gap-x-4 gap-y-2 bg-canvas/50">
+      <button id="ambilKontakBtn" disabled
+        class="inline-flex items-center gap-2 bg-ink hover:bg-black text-white text-[13.5px] font-medium pl-3.5 pr-4 py-2 rounded-full transition-colors disabled:opacity-40 disabled:pointer-events-none">
+        <span data-icon="phone" class="w-3.5 h-3.5 block"></span> Ambil kontak &amp; website
+      </button>
+      <label class="inline-flex items-center gap-1.5 text-[13px] text-ink-secondary">
+        <input type="checkbox" id="hanyaTampilToggle" checked class="rounded border-black/20 text-accent focus:ring-accent">
+        Hanya baris yang tampil (sesuai filter)
+      </label>
+      <button id="stopKontakBtn" class="hidden inline-flex items-center gap-1.5 rounded-full border border-black/10 hover:bg-black/5 text-[13px] font-medium px-3 py-1.5 transition-colors">
+        <span data-icon="stop" class="w-3 h-3 block"></span> Hentikan
+      </button>
+      <p id="kontakProgressText" class="text-[13px] text-ink-secondary tabular ml-auto" aria-live="polite"></p>
+    </div>
+
+    <div class="overflow-x-auto thin-scroll max-h-[65vh]">
+      <table class="w-full text-[13.5px] border-collapse">
+        <thead class="sticky top-0 z-20 text-ink-secondary text-[11px] uppercase tracking-wide">
+          <tr>
+            <th class="sticky-col bg-white text-left font-medium px-4 py-2.5 min-w-[230px]">Nama Sekolah</th>
+            <th class="bg-white text-left font-medium px-3 py-2.5">Bentuk</th>
+            <th class="bg-white text-left font-medium px-3 py-2.5">Status</th>
+            <th class="bg-white text-left font-medium px-3 py-2.5 min-w-[170px]">Alamat</th>
+            <th class="bg-white text-left font-medium px-3 py-2.5">Kecamatan</th>
+            <th class="bg-white text-left font-medium px-3 py-2.5">Telepon</th>
+            <th class="bg-white text-left font-medium px-3 py-2.5">Email</th>
+            <th class="bg-white text-left font-medium px-3 py-2.5 min-w-[140px]">Website</th>
+            <th class="bg-white text-left font-medium px-3 py-2.5">Akreditasi</th>
+            <th class="bg-white text-left font-medium px-2 py-2.5 w-8"></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody" class="divide-y divide-black/[0.06]"></tbody>
+      </table>
+    </div>
+
+    <p id="tableEmptyState" class="hidden px-5 py-12 text-center text-[13.5px] text-ink-secondary">
+      Tidak ada baris yang cocok dengan filter saat ini.
+    </p>
+  </section>
+
+  <!-- Status kosong sebelum pencarian -->
+  <section id="idleState" class="text-center py-16 sm:py-24">
+    <div class="w-12 h-12 rounded-2xl bg-white border border-black/5 flex items-center justify-center mx-auto text-ink-tertiary">
+      <span data-icon="search" class="w-5 h-5 block"></span>
+    </div>
+    <p class="mt-4 text-[14px] text-ink-secondary">Pilih wilayah dan jenjang di atas, lalu mulai pencarian.</p>
+  </section>
+
+</main>
+
+<footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-10 pt-2 text-[12px] text-ink-tertiary flex items-start gap-2">
+  <span data-icon="info" class="w-3.5 h-3.5 block shrink-0 mt-0.5"></span>
+  <p>
+    Data utama berasal dari <span class="tabular">referensi.data.kemendikdasmen.go.id</span>, basis data resmi
+    Kemendikdasmen. Saat telepon/email/website kosong di sana, sistem mencoba melengkapinya dari
+    <span class="tabular">sekolah.devapi.id</span> — API komunitas (bukan kanal resmi pemerintah); field yang berasal
+    dari sumber ini ditandai titik kecil (<sup class="text-ink-tertiary">•</sup>) di tabel. Gunakan secara wajar dan
+    hormati ketentuan kedua situs sumber.
+  </p>
+</footer>
+
+<dialog id="detailDialog" class="rounded-2xl border border-black/5 shadow-2xl p-0 backdrop:bg-black/30 w-[min(92vw,480px)]">
+  <div class="p-5">
+    <div class="flex items-start justify-between gap-3">
+      <h2 id="detailDialogTitle" class="text-[16px] font-semibold pr-2 leading-snug"></h2>
+      <button id="detailDialogClose" class="text-ink-tertiary hover:text-ink shrink-0 mt-0.5">
+        <span data-icon="x" class="w-[18px] h-[18px] block"></span>
+      </button>
+    </div>
+    <dl id="detailDialogBody" class="mt-3 space-y-2 text-[13.5px]"></dl>
+  </div>
+</dialog>
+
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

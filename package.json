@@ -1,0 +1,13 @@
+{
+  "name": "prospektor-sekolah",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Alat pencarian sekolah yang belum memiliki website, memakai data resmi Kemendikdasmen (referensi.data.kemendikdasmen.go.id).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  }
+}

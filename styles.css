@@ -1,0 +1,106 @@
+/* Pelengkap kecil di luar utility Tailwind (CDN). Dijaga seminimal mungkin. */
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bar translucent ala macOS/iOS untuk header sticky */
+.glass {
+  background: rgba(245, 245, 247, 0.72);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+/* Indikator progres tipis di tepi atas layar, mirip bar loading Safari */
+.top-progress {
+  background: rgba(0, 113, 227, 0.12);
+}
+.top-progress > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #0071e3;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 260ms ease;
+}
+.top-progress.is-indeterminate > span {
+  animation: indeterminate 1.1s ease-in-out infinite;
+}
+
+@keyframes indeterminate {
+  0% { transform: translateX(-40%) scaleX(0.25); }
+  50% { transform: translateX(20%) scaleX(0.5); }
+  100% { transform: translateX(110%) scaleX(0.25); }
+}
+
+/* Scrollbar tipis untuk area tabel */
+.thin-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Fokus keyboard yang konsisten & jelas di semua elemen interaktif */
+:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Kolom "Nama Sekolah" tetap terlihat saat tabel discroll ke samping */
+.sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+}
+.sticky-col::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -1px;
+  bottom: 0;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+@keyframes rowFadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+tr.row-enter {
+  animation: rowFadeIn 220ms ease both;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  tr.row-enter, .spin, .top-progress.is-indeterminate > span {
+    animation: none !important;
+  }
+  .top-progress > span {
+    transition: none !important;
+  }
+}
+
+/* Tampilan native <dialog> dasar agar konsisten lintas browser */
+dialog {
+  background: #fff;
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
